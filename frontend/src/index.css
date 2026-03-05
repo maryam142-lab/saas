@@ -1,0 +1,101 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #2563eb;
+  --sidebar: #111827;
+  --sidebar-hover: #1f2937;
+  --background: #f3f4f6;
+  --surface: #ffffff;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --border: #e5e7eb;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(37, 99, 235, 0.08), transparent 35%),
+    radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.06), transparent 40%),
+    var(--background);
+  color: #111827;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+@layer components {
+  .panel-card {
+    @apply rounded-xl border bg-white p-5 shadow-sm;
+    border-color: var(--border);
+  }
+
+  .metric-card {
+    @apply rounded-xl bg-white p-5 shadow-sm transition-transform duration-200;
+    border: 1px solid var(--border);
+  }
+
+  .metric-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .status-chip {
+    @apply inline-flex rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+
+  .table-shell {
+    @apply overflow-x-auto rounded-xl border bg-white;
+    border-color: var(--border);
+  }
+
+  .app-input {
+    @apply rounded-lg border bg-white px-3 py-2 text-sm outline-none transition;
+    border-color: #cbd5e1;
+  }
+
+  .app-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
+  .btn-primary {
+    @apply rounded-lg px-3 py-2 text-sm font-semibold text-white transition;
+    background: var(--primary);
+  }
+
+  .btn-primary:hover {
+    background: #1d4ed8;
+  }
+
+  .btn-muted {
+    @apply rounded-lg border bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition;
+    border-color: var(--border);
+  }
+
+  .btn-muted:hover {
+    background: #f8fafc;
+  }
+}
